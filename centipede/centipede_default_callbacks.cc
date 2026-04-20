@@ -123,10 +123,8 @@ std::vector<Mutant> CentipedeDefaultCallbacks::Mutate(
       // Still failing at the final attempt.
       PrintExecutionLog();
       FUZZTEST_LOG(ERROR) << "Test binary failed to mutate inputs at the final "
-                             "attempt - exiting.";
-      stop_condition_.RequestStop(EXIT_FAILURE,
-                                  "Test binary failed to mutate inputs");
-      return {};
+                             "attempt - falling back to built-in mutator.";
+      break;
     }
   }
   // Fall back to the internal mutator.
